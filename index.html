@@ -69,12 +69,15 @@ figcaption{font-size:16px;color:var(--soft)}
 .extras h3{font-size:19px;margin-bottom:4px}
 .pair{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
 .pair>div{display:grid;gap:30px}.pair>div>div{display:grid;gap:8px}
-.scroll{overflow-x:auto;margin-top:30px}
-table{border-collapse:collapse;width:100%;max-width:820px;font-size:16px}
-th,td{padding:13px 12px;border-bottom:1px solid var(--surface);text-align:center;font-weight:400}
-th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:600;font-size:18px}
-.part th{font-weight:500;font-size:20px;padding-top:34px}
+.pick{display:none}.hide{position:absolute;clip-path:inset(50%)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:26px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--surface);text-align:center;font-weight:400}
+th:first-child{text-align:left;padding-left:0;width:42%;font-weight:500}
+th small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+thead th{font-weight:600;font-size:18px;vertical-align:bottom}
+.part th{font-size:23px;padding-top:38px}
 td.no{color:#8e7fae}td.yes{color:var(--lime);font-weight:600}
+.notes{display:grid;gap:6px;margin-top:20px;font-size:15px}
 .data{background:#211834}
 .data .steps{margin-top:32px}
 .download{background:#4a3b6e}
@@ -90,7 +93,14 @@ footer{padding-block:36px;font-size:15px;color:var(--soft);display:flex;flex-wra
  .steps,.extras,.boxes{grid-template-columns:minmax(0,1fr)}
  .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px}
  .phones figure{flex:0 0 66vw;max-width:290px;scroll-snap-align:center}
- .pair img{max-width:260px}table{font-size:14px}th,td{padding:11px 5px}thead th{font-size:15px}
+ .pair img{max-width:260px}
+ .pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:24px}
+ .pick button{font:inherit;font-weight:500;line-height:1.25;grid-column:span 2;min-height:58px;padding:6px 4px;border:0;border-radius:20px;background:var(--surface);color:var(--pale);cursor:pointer}
+ .pick button:nth-child(n+4){grid-column:span 3}
+ .pick small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+ .pick [aria-pressed=true]{background:var(--pale);color:var(--ink)}.pick [aria-pressed=true] small{color:var(--ink)}
+ thead,td{display:none}[data-show="0"] .s0,[data-show="1"] .s1,[data-show="2"] .s2,[data-show="3"] .s3,[data-show="4"] .s4{display:table-cell}
+ th:first-child{width:70%}td{padding-right:0;text-align:right}table{margin-top:0}
  nav a:not(:first-child){padding:6px 0}nav a:first-child{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -100,7 +110,7 @@ footer{padding-block:36px;font-size:15px;color:var(--soft);display:flex;flex-wra
 <header class="band hero">
   <nav aria-label="Main">
     <a href="#top" id="top"><img src="files/wordmark.svg" alt="Incognitux" width="170" height="34"></a>
-    <a href="#apps">The apps</a><a href="#compare">Compare</a><a href="#privacy">Your data</a><a href="#download">Download</a>
+    <a href="#apps">The apps</a><a href="#features">Features</a><a href="#privacy">Your data</a><a href="#download">Download</a>
   </nav>
   <div class="first">
     <div>
@@ -163,13 +173,18 @@ footer{padding-block:36px;font-size:15px;color:var(--soft);display:flex;flex-wra
   </div>
 </section>
 
-<section class="band" id="compare" style="padding-top:0">
-  <h2>What each app can do</h2>
-  <div class="scroll"><table>
-    <thead><tr><th scope="col"><span hidden>Feature</span></th><th scope="col">Android</th><th scope="col">Linux</th></tr></thead>
+<section class="band" id="features" style="padding-top:0">
+  <div class="head"><h2>What to expect on each system</h2><p class="soft">Each system lets apps do different things, so the apps differ too. Android and Linux are ready to download. The Mac app is built and still being tested, and the others are in the works, so their lists can change.</p></div>
+  <div class="pick" id="pick" role="group" aria-label="Show the features for"></div>
+  <table data-show="0">
+    <thead><tr id="systems"><th scope="col"><span class="hide">Feature</span></th></tr></thead>
     <tbody id="rows"></tbody>
-  </table></div>
-  <p class="soft" style="margin-top:18px;font-size:15px">* Through a setting of Android itself. The app shows you where to switch it on.</p>
+  </table>
+  <div class="notes soft">
+    <p>* Through a setting of Android itself. The app shows you where to switch it on.</p>
+    <p>† Apple keeps a few things of its own outside every VPN, such as setting up the network you join.</p>
+    <p>“Maybe” means it can be done there, but isn’t decided. “No” often means the system doesn’t allow it.</p>
+  </div>
 </section>
 
 <section class="band data" id="privacy">
@@ -230,15 +245,52 @@ bash install.sh</code></pre>
   names.forEach((name, i) => name.addEventListener('click', () => show(i)));
   show(+slider.value);  // A browser may have kept another place for the slider.
 
-  const rows = ['Your device', ['Check-up of the settings that matter', 1, 1], ['Alerts about changes, if you want them', 1, 1], ['Raises the strength at signs of trouble', 1, 1],
-    ['Finds passwords and keys left in files', 0, 1], ['Checks browser add-ons', 0, 1], ['Traps for intruders', 0, 1], ['Emergency lockdown and USB switch', 0, 1],
-    ['Help for a lost or stolen device', 1, 0],
-    'Your privacy', ['Cleans photos, videos and links', 1, 1], ['Blocks trackers and harmful websites with its own lists', 0, 1], ['DNS service of your choice, with or without ad blocking', 1, 1],
-    ['Shows which apps are online', 0, 1], ['Leak, DNS and speed tests', 1, 1], ['Sealed backup and app lock', 1, 1],
-    'Your VPN', ['Runs WireGuard files from any company', 1, 1], ['Blocks the internet without the VPN', 'Yes*', 1], ['Leaves a server that stops answering', 1, 1], ['Changes location on a timer', 1, 1],
-    ['A strength for each network', 1, 1], ['Lets chosen apps skip the VPN', 1, 0]];
-  const cell = value => `<td class="${value ? 'yes' : 'no'}">${value === 1 ? 'Yes' : value || 'No'}</td>`;
-  $('rows').innerHTML = rows.map(row => typeof row === 'string' ? `<tr class="part"><th colspan="3" scope="colgroup">${row}</th></tr>` : (([name, ...has]) => `<tr><th scope="row">${name}</th>${has.map(cell).join('')}</tr>`)(row)).join('');
+  const systems = [['Android', 'Ready'], ['Linux', 'Ready'], ['Mac', 'Being tested'], ['iPhone, iPad', 'Being made'], ['Windows', 'Planned']];
+  // Y is there, P is planned, M is maybe, N is not. Anything else is shown as it stands.
+  const rows = ['Your device',
+    ['Check-up', 'Goes through the settings that matter and shows what to fix.', 'Y', 'Y', 'Y', 'Partly planned', 'P'],
+    ['What your apps can use', 'Lists the apps that can use your location, camera or microphone.', 'Y', 'N', 'N', 'N', 'M'],
+    ['Alerts about changes', 'Tells you when something new appears, such as an app with more access.', 'Y', 'Y', 'N', 'N', 'M'],
+    ['Reacts to signs of trouble', 'Raises the strength by itself, for example after wrong PINs.', 'Y', 'Y', 'N', 'N', 'M'],
+    ['Finds exposed secrets', 'Looks for passwords and keys left in your files.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Checks browser add-ons', 'Shows what each one can see and do.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Traps for intruders', 'Fake keys and services that warn you when someone touches them.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Lockdown and USB switch', 'Cuts the internet and locks the screen, also when a USB device is pulled out.', 'N', 'Y', 'N', 'N', 'M'],
+    ['While you are away', 'A camera for wrong passwords, a decoy account and a switch that locks up when you don’t return.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Lost or stolen', 'What to do when it is gone, and how to prepare for it.', 'Y', 'N', 'N', 'M', 'N'],
+    'Your privacy',
+    ['Cleans photos, videos and links', 'Takes out where and when, and tracking codes.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Covers up parts of a photo', 'Painted over for good, in a copy.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Blocks ads and trackers by DNS', 'Choose a service that leaves them out, or one that doesn’t.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Its own block lists', 'Stops trackers and harmful websites in every app.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Shows which apps are online', 'And whether anything goes around the VPN.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Private space', 'A vault that opens only while the internet is off, and a desktop that forgets everything.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Leak, DNS and speed tests', 'Shows what websites can see of you.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['App lock and sealed backup', 'Everything in one file with a password.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['History', 'What the app did, kept only on your device.', 'Y', 'Y', 'Y', 'P', 'P'],
+    'Your VPN',
+    ['Works with any WireGuard file', 'From your VPN company or your own server.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Blocks the internet without the VPN', 'So nothing slips out when it drops.', 'Yes*', 'Y', 'Yes†', 'Planned†', 'P'],
+    ['Leaves a server that stops answering', 'And moves to another by itself.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Keeps changing location', 'On a timer, through two servers if you have files for that.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Automatic', 'A strength for each network and time of day.', 'Y', 'Y', 'Y', 'Partly planned', 'P'],
+    ['Lets chosen apps skip the VPN', 'For apps that refuse to work with one.', 'Y', 'N', 'N', 'N', 'M'],
+    ['Without opening the app', 'Connect and disconnect from the system itself.', 'Tile, widget', 'Tray', 'Menu bar', 'M', 'P']];
+  const say = { Y: ['Yes', 'yes'], P: ['Planned', ''], M: ['Maybe', 'soft'], N: ['No', 'no'] };
+  const cell = (value, i) => { const [text, kind] = say[value] || [value, i < 3 ? 'yes' : '']; return `<td class="${kind} s${i}">${text}</td>`; };
+  $('systems').innerHTML += systems.map(([name, state], i) => `<th scope="col" class="s${i}">${name}<small>${state}</small></th>`).join('');
+  $('rows').innerHTML = rows.map(row => {
+    if (typeof row === 'string') return `<tr class="part"><th colspan="6" scope="colgroup">${row}</th></tr>`;
+    const [name, detail, ...has] = row;
+    return `<tr><th scope="row">${name}<small>${detail}</small></th>${has.map(cell).join('')}</tr>`;
+  }).join('');
+  // On a narrow screen there is room for one system at a time.
+  $('pick').innerHTML = systems.map(([name, state], i) => `<button type="button" aria-pressed="${i === 0}">${name}<small>${state}</small></button>`).join('');
+  const picks = [...$('pick').children];
+  picks.forEach((pick, i) => pick.addEventListener('click', () => {
+    document.querySelector('table').dataset.show = i;
+    picks.forEach((each, n) => each.setAttribute('aria-pressed', n === i));
+  }));
 
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('commands').textContent); $('copy').textContent = 'Copied'; }
