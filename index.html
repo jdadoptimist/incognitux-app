@@ -183,7 +183,7 @@ footer{padding-block:36px;font-size:15px;color:var(--soft);display:flex;flex-wra
   <div class="notes soft">
     <p>* Through a setting of Android itself. The app shows you where to switch it on.</p>
     <p>† Apple keeps a few things of its own outside every VPN, such as setting up the network you join.</p>
-    <p>“Maybe” means it can be done there, but isn’t decided. “No” often means the system doesn’t allow it.</p>
+    <p>“No” often means the system doesn’t allow it.</p>
   </div>
 </section>
 
@@ -246,25 +246,25 @@ bash install.sh</code></pre>
   show(+slider.value);  // A browser may have kept another place for the slider.
 
   const systems = [['Android', 'Ready'], ['Linux', 'Ready'], ['Mac', 'Being tested'], ['iPhone, iPad', 'Being made'], ['Windows', 'Planned']];
-  // Y is there, P is planned, M is maybe, N is not. Anything else is shown as it stands.
+  // Y is there, P is planned, N is not. Anything else is shown as it stands.
   const rows = ['Your device',
     ['Check-up', 'Goes through the settings that matter and shows what to fix.', 'Y', 'Y', 'Y', 'Partly planned', 'P'],
-    ['What your apps can use', 'Lists the apps that can use your location, camera or microphone.', 'Y', 'N', 'N', 'N', 'M'],
-    ['Alerts about changes', 'Tells you when something new appears, such as an app with more access.', 'Y', 'Y', 'N', 'N', 'M'],
-    ['Reacts to signs of trouble', 'Raises the strength by itself, for example after wrong PINs.', 'Y', 'Y', 'N', 'N', 'M'],
-    ['Finds exposed secrets', 'Looks for passwords and keys left in your files.', 'N', 'Y', 'N', 'N', 'M'],
-    ['Checks browser add-ons', 'Shows what each one can see and do.', 'N', 'Y', 'N', 'N', 'M'],
-    ['Traps for intruders', 'Fake keys and services that warn you when someone touches them.', 'N', 'Y', 'N', 'N', 'M'],
-    ['Lockdown and USB switch', 'Cuts the internet and locks the screen, also when a USB device is pulled out.', 'N', 'Y', 'N', 'N', 'M'],
-    ['While you are away', 'A camera for wrong passwords, a decoy account and a switch that locks up when you don’t return.', 'N', 'Y', 'N', 'N', 'M'],
-    ['Lost or stolen', 'What to do when it is gone, and how to prepare for it.', 'Y', 'N', 'N', 'M', 'N'],
+    ['What your apps can use', 'Lists the apps that can use your location, camera or microphone.', 'Y', 'N', 'N', 'N', 'P'],
+    ['Alerts about changes', 'Tells you when something new appears, such as an app with more access.', 'Y', 'Y', 'N', 'N', 'P'],
+    ['Reacts to signs of trouble', 'Raises the strength by itself, for example after wrong PINs.', 'Y', 'Y', 'N', 'N', 'P'],
+    ['Finds exposed secrets', 'Looks for passwords and keys left in your files.', 'N', 'Y', 'N', 'N', 'P'],
+    ['Checks browser add-ons', 'Shows what each one can see and do.', 'N', 'Y', 'N', 'N', 'P'],
+    ['Traps for intruders', 'Fake keys and services that warn you when someone touches them.', 'N', 'Y', 'N', 'N', 'P'],
+    ['Lockdown and USB switch', 'Cuts the internet and locks the screen, also when a USB device is pulled out.', 'N', 'Y', 'N', 'N', 'P'],
+    ['While you are away', 'A camera for wrong passwords, a decoy account and a switch that locks up when you don’t return.', 'N', 'Y', 'N', 'N', 'P'],
+    ['Lost or stolen', 'What to do when it is gone, and how to prepare for it.', 'Y', 'N', 'N', 'P', 'N'],
     'Your privacy',
     ['Cleans photos, videos and links', 'Takes out where and when, and tracking codes.', 'Y', 'Y', 'Y', 'P', 'P'],
     ['Covers up parts of a photo', 'Painted over for good, in a copy.', 'Y', 'Y', 'Y', 'P', 'P'],
     ['Blocks ads and trackers by DNS', 'Choose a service that leaves them out, or one that doesn’t.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['Its own block lists', 'Stops trackers and harmful websites in every app.', 'N', 'Y', 'N', 'N', 'M'],
-    ['Shows which apps are online', 'And whether anything goes around the VPN.', 'N', 'Y', 'N', 'N', 'M'],
-    ['Private space', 'A vault that opens only while the internet is off, and a desktop that forgets everything.', 'N', 'Y', 'N', 'N', 'M'],
+    ['Its own block lists', 'Stops trackers and harmful websites in every app.', 'N', 'Y', 'N', 'N', 'P'],
+    ['Shows which apps are online', 'And whether anything goes around the VPN.', 'N', 'Y', 'N', 'N', 'P'],
+    ['Private space', 'A vault that opens only while the internet is off, and a desktop that forgets everything.', 'N', 'Y', 'N', 'N', 'P'],
     ['Leak, DNS and speed tests', 'Shows what websites can see of you.', 'Y', 'Y', 'Y', 'P', 'P'],
     ['App lock and sealed backup', 'Everything in one file with a password.', 'Y', 'Y', 'Y', 'P', 'P'],
     ['History', 'What the app did, kept only on your device.', 'Y', 'Y', 'Y', 'P', 'P'],
@@ -274,9 +274,9 @@ bash install.sh</code></pre>
     ['Leaves a server that stops answering', 'And moves to another by itself.', 'Y', 'Y', 'Y', 'P', 'P'],
     ['Keeps changing location', 'On a timer, through two servers if you have files for that.', 'Y', 'Y', 'Y', 'P', 'P'],
     ['Automatic', 'A strength for each network and time of day.', 'Y', 'Y', 'Y', 'Partly planned', 'P'],
-    ['Lets chosen apps skip the VPN', 'For apps that refuse to work with one.', 'Y', 'N', 'N', 'N', 'M'],
-    ['Without opening the app', 'Connect and disconnect from the system itself.', 'Tile, widget', 'Tray', 'Menu bar', 'M', 'P']];
-  const say = { Y: ['Yes', 'yes'], P: ['Planned', ''], M: ['Maybe', 'soft'], N: ['No', 'no'] };
+    ['Lets chosen apps skip the VPN', 'For apps that refuse to work with one.', 'Y', 'N', 'N', 'N', 'P'],
+    ['Without opening the app', 'Connect and disconnect from the system itself.', 'Tile, widget', 'Tray', 'Menu bar', 'P', 'P']];
+  const say = { Y: ['Yes', 'yes'], P: ['Planned', ''], N: ['No', 'no'] };
   const cell = (value, i) => { const [text, kind] = say[value] || [value, i < 3 ? 'yes' : '']; return `<td class="${kind} s${i}">${text}</td>`; };
   $('systems').innerHTML += systems.map(([name, state], i) => `<th scope="col" class="s${i}">${name}<small>${state}</small></th>`).join('');
   $('rows').innerHTML = rows.map(row => {
