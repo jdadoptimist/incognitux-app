@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Incognitux</title>
+<meta name="description" content="A security and online safety app that finds the weak spots on your device, watches for signs of trouble and keeps you private online. For Android and Linux.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Incognitux">
+<meta property="og:description" content="Finds the weak spots on your device, watches for signs of trouble and hides your tracks online.">
+<meta property="og:url" content="https://jdadoptimist.github.io/incognitux-app/">
+<meta property="og:image" content="https://jdadoptimist.github.io/incognitux-app/files/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="files/incognitux.svg">
+<style>
+@font-face{font-family:Outfit;font-weight:400;src:url(files/outfit-regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:500;src:url(files/outfit-medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:600;src:url(files/outfit-semibold.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#1b1628;--surface:#302844;--selected:#4a3b6e;--pale:#e9e3f1;--soft:#d3c9e2;--lime:#c3d48c;--clay:#d98a73;--field:#3b2f57}
+html[data-strength=relaxed]{--field:#58497c}html[data-strength=total]{--field:#211834}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--pale);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--lime);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:12px}
+h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,54px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:23px;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+.band{padding:clamp(48px,7vw,96px) max(20px,calc((100vw - 1180px)/2))}
+.soft{color:var(--soft)}
+/* The first screen takes the colour of the chosen strength, as the app does. */
+.hero{background:var(--field);transition:background .4s;padding-block:22px clamp(40px,6vw,72px)}
+nav{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,52px)}
+nav img{width:170px}nav a:first-child{margin-right:auto}
+nav a{color:var(--pale);text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.first{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center}
+.first>div{display:grid;gap:22px}
+.first h1+p{font-size:19px;color:var(--pale)}
+.print{position:relative;aspect-ratio:615/825;height:clamp(300px,58vh,560px);margin:auto}
+.print img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.print img.on{opacity:1}
+.dial{background:rgba(12,8,22,.34);border-radius:28px;padding:18px 22px;max-width:520px}
+.dial label{font-size:15px;color:var(--soft)}
+input[type=range]{appearance:none;width:100%;height:46px;margin:0;background:none;cursor:pointer;display:block}
+input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(233,227,241,.32)}
+input::-moz-range-track{height:6px;border-radius:3px;background:rgba(233,227,241,.32)}
+input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;background:var(--pale)}
+input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:var(--pale)}
+.names{display:flex;justify-content:space-between}
+.names button{font:inherit;color:inherit;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer}
+.names [aria-pressed=true]{font-weight:600}
+#says{min-height:4.7em;padding-top:6px}
+.get{display:flex;flex-wrap:wrap;gap:12px}
+.button{display:grid;align-content:center;min-height:62px;padding:9px 28px;border-radius:31px;background:var(--pale);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.25}
+.button small{font-size:14px;font-weight:400}
+.button:hover{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);list-style:none;margin:0;padding:0}
+.steps li{display:grid;gap:8px;align-content:start}
+.system{display:grid;gap:34px}
+.head{display:grid;gap:12px;max-width:700px}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+figure{margin:0;display:grid;gap:12px;align-content:start}
+figcaption{font-size:16px;color:var(--soft)}
+.phones img{border-radius:clamp(16px,2.4vw,30px);border:1px solid var(--selected)}
+.wide{border-radius:18px;border:1px solid var(--selected);width:100%}
+.linux{background:#58497c}.linux .soft{color:var(--pale)}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,4vw,48px)}
+.extras h3{font-size:19px;margin-bottom:4px}
+.pair{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.pair>div{display:grid;gap:30px}.pair>div>div{display:grid;gap:8px}
+.scroll{overflow-x:auto;margin-top:30px}
+table{border-collapse:collapse;width:100%;max-width:820px;font-size:16px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--surface);text-align:center;font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:600;font-size:18px}
+.part th{font-weight:500;font-size:20px;padding-top:34px}
+td.no{color:#8e7fae}td.yes{color:var(--lime);font-weight:600}
+.data{background:#211834}
+.data .steps{margin-top:32px}
+.download{background:#4a3b6e}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:34px}
+.boxes>div{display:grid;gap:16px;align-content:start;justify-items:start}
+ol.how{margin:0;padding-left:1.3em;display:grid;gap:8px}
+pre{margin:0;width:100%;overflow-x:auto;background:var(--ink);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.7}
+code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+.boxes button{font:inherit;font-size:15px;color:var(--lime);background:none;border:0;padding:0;min-height:44px;cursor:pointer}
+footer{padding-block:36px;font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between}
+@media(max-width:820px){
+ .first,.pair{grid-template-columns:minmax(0,1fr)}.print{height:auto;width:min(52vw,250px);grid-row:1}
+ .steps,.extras,.boxes{grid-template-columns:minmax(0,1fr)}
+ .phones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px}
+ .phones figure{flex:0 0 66vw;max-width:290px;scroll-snap-align:center}
+ .pair img{max-width:260px}table{font-size:14px}th,td{padding:11px 5px}thead th{font-size:15px}
+ nav a:not(:first-child){padding:6px 0}nav a:first-child{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <nav aria-label="Main">
+    <a href="#top" id="top"><img src="files/wordmark.svg" alt="Incognitux" width="170" height="34"></a>
+    <a href="#apps">The apps</a><a href="#compare">Compare</a><a href="#privacy">Your data</a><a href="#download">Download</a>
+  </nav>
+  <div class="first">
+    <div>
+      <h1>Harder to break into, harder to trace</h1>
+      <p>Incognitux finds the weak spots on your device, watches for signs of trouble and hides your tracks online. One slider sets how strict it is.</p>
+      <div class="dial">
+        <label for="strength">Security strength. Try it.</label>
+        <input type="range" id="strength" min="0" max="2" step="1" value="1" aria-valuetext="Moderate">
+        <div class="names"><button type="button" aria-pressed="false">Relaxed</button><button type="button" aria-pressed="true">Moderate</button><button type="button" aria-pressed="false">Total</button></div>
+        <p id="says" aria-live="polite">For most of the time. Nothing goes online outside your VPN, and you hear about it when the VPN’s server stops answering.</p>
+      </div>
+      <div class="get">
+        <a class="button" href="https://github.com/jdadoptimist/incognitux-app/releases/download/android-v0.4.0/incognitux-0.4.0.apk">Get it for Android<small>Version 0.4.0, 35 MB</small></a>
+        <a class="button" href="https://github.com/jdadoptimist/incognitux-app/releases/download/linux-v0.11.0/incognitux-linux-0.11.0.tar.gz">Get it for Linux<small>Version 0.11.0, 305 kB</small></a>
+      </div>
+    </div>
+    <div class="print" aria-hidden="true"><img src="files/print-relaxed.svg" alt=""><img class="on" src="files/print-moderate.svg" alt=""><img src="files/print-total.svg" alt=""></div>
+  </div>
+</header>
+
+<main>
+<section class="band">
+  <ol class="steps">
+    <li><h3>Hardens your device</h3><p class="soft">Check-up goes through the settings that matter, such as encryption, screen lock, updates and what your apps may do. It shows what to fix and where.</p></li>
+    <li><h3>Watches for trouble</h3><p class="soft">It can warn you about wrong PINs or passwords, new access for apps and other changes. You choose which. Automatic can raise the strength by itself.</p></li>
+    <li><h3>Hides your tracks</h3><p class="soft">It cleans photos and links before you share them, and runs the VPN you already have, with your internet blocked when it drops.</p></li>
+  </ol>
+</section>
+
+<section class="band system" id="apps" style="padding-top:0">
+  <div class="head"><h2>On your phone or tablet</h2><p class="soft">For Android 10 and later. It checks the device, reacts to where you are and helps you prepare for the day it is lost or stolen. It needs no root.</p></div>
+  <div class="phones" tabindex="0" role="group" aria-label="Pictures of the Android app">
+    <figure><img src="files/android-checkup.webp" width="618" height="1338" alt="Check-up, with one thing to fix and twelve checks passed" loading="lazy"><figcaption>What to fix on the device itself</figcaption></figure>
+    <figure><img src="files/android-automatic.webp" width="618" height="1338" alt="Automatic, with a strength for each kind of network" loading="lazy"><figcaption>A strength for each kind of network</figcaption></figure>
+    <figure><img src="files/android-connected.webp" width="618" height="1338" alt="The main screen, connected in Total, with most of the fingerprint gone"><figcaption>The VPN you already have, with one button</figcaption></figure>
+    <figure><img src="files/android-cleaner.webp" width="618" height="1338" alt="The cleaner, for photos, videos and links" loading="lazy"><figcaption>Photos and links without what gives you away</figcaption></figure>
+  </div>
+</section>
+
+<section class="band system linux">
+  <div class="head"><h2>On your Linux PC</h2><p class="soft">For KDE desktops with NetworkManager, such as Fedora and Ubuntu. The Security centre goes deeper than on a phone, and the important things are in view when you open the app.</p></div>
+  <img class="wide" src="files/linux-dashboard.webp" width="1680" height="1200" alt="The Linux app: the fingerprint on the left, and on the right what needs attention, the connection, apps online, trackers blocked and the latest events" loading="lazy">
+  <div class="extras">
+    <div><h3>Blocks bad websites</h3><p class="soft">Its own lists stop trackers and harmful websites in every app on the PC.</p></div>
+    <div><h3>Shows who is online</h3><p class="soft">Which apps use the internet now, and whether anything goes around the VPN.</p></div>
+    <div><h3>Finds what lies around</h3><p class="soft">Passwords and keys left in files, and browser add-ons that can do too much.</p></div>
+    <div><h3>Cuts everything at once</h3><p class="soft">Emergency lockdown stops the internet and locks the screen. Unplugging a USB device you choose can be the trigger.</p></div>
+    <div><h3>Sets traps</h3><p class="soft">Fake keys that nobody should touch, so you know when someone looks around.</p></div>
+    <div><h3>Keeps some things offline</h3><p class="soft">A vault that opens only while the internet is off, and a desktop that forgets everything when you close it.</p></div>
+  </div>
+</section>
+
+<section class="band pair">
+  <img src="files/mac-connected.webp" width="460" height="820" alt="The Mac app, connected in Moderate" loading="lazy">
+  <div>
+    <h2>On the way</h2>
+    <div><h3>Mac</h3><p class="soft">Built for macOS 13 and later, on Apple and Intel processors. It still has to be tried on real Macs before you can download it.</p></div>
+    <div><h3>iPhone and iPad</h3><p class="soft">Being made now, with the same look and rules, and as much as Apple lets an app do.</p></div>
+    <div><h3>Windows</h3><p class="soft">Planned after that.</p></div>
+  </div>
+</section>
+
+<section class="band" id="compare" style="padding-top:0">
+  <h2>What each app can do</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col"><span hidden>Feature</span></th><th scope="col">Android</th><th scope="col">Linux</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="soft" style="margin-top:18px;font-size:15px">* Through a setting of Android itself. The app shows you where to switch it on.</p>
+</section>
+
+<section class="band data" id="privacy">
+  <h2>Your data stays yours</h2>
+  <ul class="steps">
+    <li><h3>No account, no tracking</h3><p class="soft">The apps collect nothing about you. Your files and keys stay on your device, unless you make a backup yourself. This website uses no cookies.</p></li>
+    <li><h3>What the apps do contact</h3><p class="soft">The tests ask Cloudflare, and only when you run them. The Linux app fetches its block lists from GitHub once a day, and its optional Smokescreen downloads from Ubuntu’s servers.</p></li>
+    <li><h3>What a VPN can’t do</h3><p class="soft">It hides your address and your traffic on the way. It doesn’t make you anonymous to sites you sign in to, and your VPN company can still see your connection.</p></li>
+  </ul>
+</section>
+
+<section class="band download" id="download">
+  <h2>Download</h2>
+  <div class="boxes">
+    <div>
+      <h3>Android</h3>
+      <a class="button" href="https://github.com/jdadoptimist/incognitux-app/releases/download/android-v0.4.0/incognitux-0.4.0.apk">Download the APK<small>Version 0.4.0, 35 MB</small></a>
+      <ol class="how"><li>Open the file on your phone or tablet.</li><li>Android asks once whether your browser may install apps. Allow it.</li><li>Open Check-up in the menu to see what to fix.</li><li>If you have a VPN, import its WireGuard files and press the fingerprint.</li></ol>
+      <p>For Android 10 and later.</p>
+    </div>
+    <div>
+      <h3>Linux</h3>
+      <a class="button" href="https://github.com/jdadoptimist/incognitux-app/releases/download/linux-v0.11.0/incognitux-linux-0.11.0.tar.gz">Download for Linux<small>Version 0.11.0, 305 kB</small></a>
+      <p>Also take the <a href="https://github.com/jdadoptimist/incognitux-app/releases/download/linux-v0.11.0/incognitux-linux-0.11.0.tar.gz.sha256">checksum</a>, then run this in the folder with both files:</p>
+      <pre tabindex="0"><code id="commands">sha256sum -c incognitux-linux-0.11.0.tar.gz.sha256
+tar xzf incognitux-linux-0.11.0.tar.gz
+cd incognitux-linux-0.11.0
+bash install.sh</code></pre>
+      <button type="button" id="copy">Copy these commands</button>
+      <p>You need KDE, NetworkManager, nftables, Python 3.10 or later, PySide6 and PyGObject. For the VPN, bring WireGuard files from your VPN company. The README in the download has the rest, such as the kill switch and tracker blocking.</p>
+    </div>
+  </div>
+  <p style="margin-top:40px">Install a new version over the old one, and your servers and settings stay.</p>
+</section>
+</main>
+
+<footer class="band">
+  <p>Incognitux is independent. It has no ties to WireGuard or any VPN company. WireGuard is a registered trademark of Jason A. Donenfeld.</p>
+  <p>The pictures show made-up servers and events.</p>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id), says = [
+    'For everyday use at home. The checks and tools are there when you want them, and normal internet works without the VPN.',
+    'For most of the time. Nothing goes online outside your VPN, and you hear about it when the VPN’s server stops answering.',
+    'For travel and public Wi-Fi. As Moderate, and your location online keeps changing, through two servers if you have files for that.'];
+  const slider = $('strength'), names = [...document.querySelectorAll('.names button')], prints = document.querySelectorAll('.print img');
+  const show = level => {
+    slider.value = level;
+    slider.setAttribute('aria-valuetext', names[level].textContent);
+    document.documentElement.dataset.strength = names[level].textContent.toLowerCase();
+    names.forEach((name, i) => name.setAttribute('aria-pressed', i === level));
+    prints.forEach((print, i) => print.classList.toggle('on', i === level));
+    $('says').textContent = says[level];
+  };
+  slider.addEventListener('input', () => show(+slider.value));
+  names.forEach((name, i) => name.addEventListener('click', () => show(i)));
+  show(+slider.value);  // A browser may have kept another place for the slider.
+
+  const rows = ['Your device', ['Check-up of the settings that matter', 1, 1], ['Alerts about changes, if you want them', 1, 1], ['Raises the strength at signs of trouble', 1, 1],
+    ['Finds passwords and keys left in files', 0, 1], ['Checks browser add-ons', 0, 1], ['Traps for intruders', 0, 1], ['Emergency lockdown and USB switch', 0, 1],
+    ['Help for a lost or stolen device', 1, 0],
+    'Your privacy', ['Cleans photos, videos and links', 1, 1], ['Blocks trackers and harmful websites with its own lists', 0, 1], ['DNS service of your choice, with or without ad blocking', 1, 1],
+    ['Shows which apps are online', 0, 1], ['Leak, DNS and speed tests', 1, 1], ['Sealed backup and app lock', 1, 1],
+    'Your VPN', ['Runs WireGuard files from any company', 1, 1], ['Blocks the internet without the VPN', 'Yes*', 1], ['Leaves a server that stops answering', 1, 1], ['Changes location on a timer', 1, 1],
+    ['A strength for each network', 1, 1], ['Lets chosen apps skip the VPN', 1, 0]];
+  const cell = value => `<td class="${value ? 'yes' : 'no'}">${value === 1 ? 'Yes' : value || 'No'}</td>`;
+  $('rows').innerHTML = rows.map(row => typeof row === 'string' ? `<tr class="part"><th colspan="3" scope="colgroup">${row}</th></tr>` : (([name, ...has]) => `<tr><th scope="row">${name}</th>${has.map(cell).join('')}</tr>`)(row)).join('');
+
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('commands').textContent); $('copy').textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren($('commands')); $('copy').textContent = 'Selected. Copy it with Ctrl+C'; }
+    setTimeout(() => $('copy').textContent = 'Copy these commands', 2500);
+  });
+}
+</script>
+</body>
+</html>
