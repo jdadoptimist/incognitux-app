@@ -165,13 +165,13 @@ footer{padding-block:36px;font-size:15px;color:var(--soft);display:flex;flex-wra
   <img class="wide" src="files/mac-dashboard.webp" width="1120" height="800" alt="The Mac app: the fingerprint on the left, and on the right what needs attention, the connection, name lookups, Automatic and the latest events" loading="lazy">
   <div class="extras">
     <div><h3>Mac</h3><p class="soft">Built for macOS 13 and later, on Apple and Intel processors. It still has to be tried on real Macs before you can download it.</p></div>
-    <div><h3>iPhone and iPad</h3><p class="soft">Being made now, with the same look and rules, and as much as Apple lets an app do.</p></div>
+    <div><h3>iPhone and iPad</h3><p class="soft">Built, and waiting for its first test on a real iPhone. The same look and rules, and as much as Apple lets an app do.</p></div>
     <div><h3>Windows</h3><p class="soft">Planned after that.</p></div>
   </div>
 </section>
 
 <section class="band" id="features" style="padding-top:0">
-  <div class="head"><h2>What to expect on each system</h2><p class="soft">Each system lets apps do different things, so the apps differ too. Android and Linux are ready to download. The Mac app is built and still being tested, and the others are in the works. “Planned” means that it isn’t there yet, and plans can change.</p></div>
+  <div class="head"><h2>What to expect on each system</h2><p class="soft">Each system lets apps do different things, so the apps differ too. Android and Linux are ready to download. The Mac, iPhone and iPad apps are built and still being tested, and Windows comes after them. “Planned” means that it isn’t there yet, and plans can change.</p></div>
   <div class="pick" id="pick" role="group" aria-label="Show the features for"></div>
   <table data-show="0">
     <thead><tr id="systems"><th scope="col"><span class="hide">Feature</span></th></tr></thead>
@@ -179,7 +179,7 @@ footer{padding-block:36px;font-size:15px;color:var(--soft);display:flex;flex-wra
   </table>
   <div class="notes soft">
     <p>* Through a setting of Android itself. The app shows you where to switch it on.</p>
-    <p>† Apple keeps a few things of its own outside every VPN, such as setting up the network you join.</p>
+    <p>† Apple keeps a few things of its own outside every VPN, such as setting up the network you join. On an iPhone, so do calls and messages of your phone company.</p>
     <p>“No” means that the system doesn’t let an app do this, as far as we know.</p>
   </div>
 </section>
@@ -242,10 +242,10 @@ bash install.sh</code></pre>
   names.forEach((name, i) => name.addEventListener('click', () => show(i)));
   show(+slider.value);  // A browser may have kept another place for the slider.
 
-  const systems = [['Android', 'Ready'], ['Linux', 'Ready'], ['Mac', 'Being tested'], ['iPhone, iPad', 'Being made'], ['Windows', 'Planned']];
+  const systems = [['Android', 'Ready'], ['Linux', 'Ready'], ['Mac', 'Being tested'], ['iPhone, iPad', 'Being tested'], ['Windows', 'Planned']];
   // Y is there, P is planned, N is not. Anything else is shown as it stands.
   const rows = ['Your device',
-    ['Check-up', 'Goes through the settings that matter and shows what to fix.', 'Y', 'Y', 'Y', 'Partly planned', 'P'],
+    ['Check-up', 'Goes through the settings that matter and shows what to fix.', 'Y', 'Y', 'Y', 'Partly', 'P'],
     ['What your apps can use', 'Lists the apps that can use your location, camera or microphone.', 'Y', 'Partly planned', 'P', 'N', 'P'],
     ['Alerts about changes', 'Tells you when something new appears, such as an app with more access.', 'Y', 'Y', 'P', 'N', 'P'],
     ['Reacts to signs of trouble', 'Raises the strength by itself, for example after wrong PINs.', 'Y', 'Y', 'P', 'N', 'P'],
@@ -256,21 +256,21 @@ bash install.sh</code></pre>
     ['While you are away', 'A camera for wrong passwords, a decoy account and a switch that locks up when you don’t return.', 'Partly planned', 'Y', 'Partly planned', 'N', 'P'],
     ['Lost or stolen', 'What to do when it is gone, and how to prepare for it.', 'Y', 'P', 'P', 'P', 'P'],
     'Your privacy',
-    ['Cleans photos, videos and links', 'Takes out where and when, and tracking codes.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['Covers up parts of a photo', 'Painted over for good, in a copy.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['Blocks ads and trackers by DNS', 'Choose a service that leaves them out, or one that doesn’t.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Cleans photos, videos and links', 'Takes out where and when, and tracking codes.', 'Y', 'Y', 'Y', 'Y', 'P'],
+    ['Covers up parts of a photo', 'Painted over for good, in a copy.', 'Y', 'Y', 'Y', 'Y', 'P'],
+    ['Blocks ads and trackers by DNS', 'Choose a service that leaves them out, or one that doesn’t.', 'Y', 'Y', 'Y', 'Y', 'P'],
     ['Its own block lists', 'Stops trackers and harmful websites in every app.', 'P', 'Y', 'P', 'P', 'P'],
     ['Shows which apps are online', 'And whether anything goes around the VPN.', 'P', 'Y', 'P', 'N', 'P'],
     ['Private space', 'A vault that opens only while the internet is off, and a desktop that forgets everything.', 'Partly planned', 'Y', 'P', 'Partly planned', 'P'],
-    ['Leak, DNS and speed tests', 'Shows what websites can see of you.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['App lock and sealed backup', 'Everything in one file with a password.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['History', 'What the app did, kept only on your device.', 'Y', 'Y', 'Y', 'P', 'P'],
+    ['Leak, DNS and speed tests', 'Shows what websites can see of you.', 'Y', 'Y', 'Y', 'Y', 'P'],
+    ['App lock and sealed backup', 'Everything in one file with a password.', 'Y', 'Y', 'Y', 'Y', 'P'],
+    ['History', 'What the app did, kept only on your device.', 'Y', 'Y', 'Y', 'Y', 'P'],
     'Your VPN',
-    ['Works with any WireGuard file', 'From your VPN company or your own server.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['Blocks the internet without the VPN', 'So nothing slips out when it drops.', 'Yes*', 'Y', 'Yes†', 'Planned†', 'P'],
-    ['Leaves a server that stops answering', 'And moves to another by itself.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['Keeps changing location', 'On a timer, through two servers if you have files for that.', 'Y', 'Y', 'Y', 'P', 'P'],
-    ['Automatic', 'A strength for each network and time of day.', 'Y', 'Y', 'Y', 'Partly planned', 'P'],
+    ['Works with any WireGuard file', 'From your VPN company or your own server.', 'Y', 'Y', 'Y', 'Y', 'P'],
+    ['Blocks the internet without the VPN', 'So nothing slips out when it drops.', 'Yes*', 'Y', 'Yes†', 'Yes†', 'P'],
+    ['Leaves a server that stops answering', 'And moves to another by itself.', 'Y', 'Y', 'Y', 'Y', 'P'],
+    ['Keeps changing location', 'On a timer, through two servers if you have files for that.', 'Y', 'Y', 'Y', 'Y', 'P'],
+    ['Automatic', 'A strength for each network and time of day.', 'Y', 'Y', 'Y', 'Partly', 'P'],
     ['Lets chosen apps skip the VPN', 'For apps that refuse to work with one.', 'Y', 'P', 'P', 'N', 'P'],
     ['Without opening the app', 'Connect and disconnect from the system itself.', 'Tile, widget', 'Tray', 'Menu bar', 'P', 'P']];
   const say = { Y: ['Yes', 'yes'], P: ['Planned', ''], N: ['No', 'no'] };
